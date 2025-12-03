@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vishwa | AI & ML Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Vishwa - Computer Science Engineer specializing in AI & Machine Learning." />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+      --shadow-soft: 0 18px 45px rgba(15,23,42,0.7);
+      --radius-xl: 18px;
+      --radius-full: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1d283a 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2,6,23,0.92), rgba(15,23,42,0.4));
+      border-bottom: 1px solid rgba(31,41,55,0.8);
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 0, #38bdf8 0, #0f172a 55%, #020617 100%);
+      box-shadow: 0 0 25px rgba(56,189,248,0.35);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand span:last-child {
+      font-size: 14px;
+      color: #e5e7eb;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(55,65,81,0.8);
+      background-color: rgba(15,23,42,0.6);
+      color: var(--text);
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(31,41,55,0.85);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+      gap: 32px;
+      align-items: center;
+      padding-top: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      margin: 0 0 8px;
+    }
+
+    .title-highlight {
+      background: linear-gradient(to right, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-text {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 90%;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: var(--radius-full);
+      padding: 9px 18px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 30% 0, #38bdf8 0, #0ea5e9 35%, #6366f1 100%);
+      color: white;
+      box-shadow: 0 15px 30px rgba(37,99,235,0.55);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-color: rgba(55,65,81,0.9);
+      background-color: rgba(15,23,42,0.75);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(15,23,42,1);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #111827 0, #020617 52%, #000 100%);
+      border-radius: 26px;
+      padding: 22px 22px 20px;
+      border: 1px solid rgba(31,41,55,0.9);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -140px;
+      background: radial-gradient(circle at 0 0, rgba(56,189,248,0.21) 0, transparent 55%),
+                  radial-gradient(circle at 100% 0, rgba(168,85,247,0.25) 0, transparent 55%);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .info-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+    }
+
+    .info-value {
+      word-break: break-word;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background-color: rgba(15,23,42,0.9);
+      color: var(--muted);
+    }
+
+    .floating-badge {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(56,189,248,0.7);
+      background: rgba(15,23,42,0.92);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e5e7eb;
+    }
+
+    .floating-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34,197,94,0.9);
+    }
+
+    /* Section titles */
+    .section-heading {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: radial-gradient(circle at top left, #020617 0, #020617 55%, #020617 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 13px 14px 12px;
+    }
+
+    .skill-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .skill-list {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    /* Timeline / cards */
+    .timeline {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr);
+      gap: 24px;
+    }
+
+    .edu-card, .exp-card {
+      background: rgba(15,23,42,0.85);
+      border-radius: var(--radius-xl);
+      padding: 14px 16px 14px;
+      border: 1px solid rgba(31,41,55,0.95);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.75);
+      font-size: 13px;
+    }
+
+    .edu-card h3, .exp-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .edu-meta, .exp-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      border: 1px solid rgba(55,65,81,0.9);
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: radial-gradient(circle at top left, #020617 0, #030712 48%, #020617 100%);
+      border-radius: var(--radius-xl);
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(31,41,55,0.95);
+      box-shadow: 0 16px 36px rgba(15,23,42,0.8);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .project-badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .project-body p {
+      margin: 0 0 6px;
+      color: var(--muted);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .project-tag {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.95);
+      color: var(--muted);
+    }
+
+    /* Publications & certs */
+    .list-simple {
+      font-size: 13px;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .list-simple li {
+      margin-bottom: 6px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-card {
+      background: rgba(15,23,42,0.9);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(31,41,55,0.95);
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(15,23,42,0.85);
+      font-size: 13px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 13px;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 20px 26px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(31,41,55,0.9);
+    }
+
+    footer span {
+      opacity: 0.85;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-text {
+        max-width: 100%;
+      }
+      .hero-card {
+        margin-top: 6px;
+      }
+      .timeline {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding-inline: 14px;
+      }
+      main {
+        padding-inline: 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      section {
+        padding: 30px 0;
+      }
+      .hero-card {
+        padding: 18px 16px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav">
+      <div class="nav-left">
+        <div class="logo-badge">V</div>
+        <div class="brand">
+          <span>VISHWA</span>
+          <span>Computer Science · AI & ML</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="about">
+      <div class="hero">
+        <div>
+          <div class="hero-subtitle">Computer Science Engineer · AI & Machine Learning</div>
+          <h1>Hi, I'm <span class="title-highlight">Vishwa</span></h1>
+          <p class="hero-text">
+            Detail-oriented and innovative Computer Science student specializing in Artificial Intelligence and 
+            Machine Learning. I build and deploy machine learning models, with hands-on experience in 
+            Computer Vision and Natural Language Processing. Strong foundation in data structures, algorithms, 
+            and agile development – aiming to solve real-world problems through AI-driven solutions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#projects">View my projects</a>
+            <a class="btn-ghost" href="mailto:13vishwa05@gmail.com">Contact me</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Profile summary">
+          <div class="floating-badge">
+            <span class="floating-dot"></span>
+            Open to internships & roles
+          </div>
+          <div class="hero-card-inner">
+            <div class="info-row">
+              <div class="info-label">Name</div>
+              <div class="info-value">Vishwa</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Role</div>
+              <div class="info-value">Computer Science Engineer · AI & ML</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Education</div>
+              <div class="info-value">
+                B.Tech CSE with AI & ML<br/>
+                VIT Chennai · 2022–2026
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">CGPA</div>
+              <div class="info-value">7.5 / 10</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Location</div>
+              <div class="info-value">India</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Links</div>
+              <div class="info-value">
+                <a href="https://github.com/13vishwa05" target="_blank" rel="noreferrer">Github</a> ·
+                <a href="https://www.linkedin.com/in/vishwa-p-2748082b5" target="_blank" rel="noreferrer">LinkedIn</a>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">Deep Learning</span>
+              <span class="chip">Computer Vision</span>
+              <span class="chip">NLP</span>
+              <span class="chip">Full-stack fundamentals</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-heading">Skills & Tools</h2>
+      <p class="section-subtitle">
+        A blend of programming, AI/ML modeling, data analysis, and modern development tools.
+      </p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-title">Programming</div>
+          <div class="skill-list">
+            Python, Java, C/C++, JavaScript, Dart
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Machine Learning & AI</div>
+          <div class="skill-list">
+            Deep Learning, Neural Networks, Computer Vision, NLP
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Data Science</div>
+          <div class="skill-list">
+            Pandas, NumPy, Matplotlib, Seaborn, Data Analysis & Visualization
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Databases</div>
+          <div class="skill-list">
+            MySQL, MongoDB
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Web & Mobile</div>
+          <div class="skill-list">
+            HTML, CSS, JavaScript, Flutter
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">Core CS</div>
+          <div class="skill-list">
+            Data Structures & Algorithms, Software Design Patterns
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-heading">Education & Experience</h2>
+      <p class="section-subtitle">
+        Academic background and hands-on experience building real-world software.
+      </p>
+      <div class="timeline">
+        <div class="edu-card">
+          <h3>B.Tech CSE with Artificial Intelligence & Machine Learning</h3>
+          <div class="edu-meta">
+            <span>Vellore Institute of Technology, Chennai</span>
+            <span>2022 – 2026 · CGPA 7.5</span>
+          </div>
+          <p>
+            Built strong fundamentals in Computer Science along with specialized coursework and projects 
+            in AI, Machine Learning, Computer Vision, and Natural Language Processing.
+          </p>
+          <span class="tag-pill">Undergraduate · AI & ML</span>
+        </div>
+
+        <div class="exp-card">
+          <h3>Software Development Intern · Groupal (Startup)</h3>
+          <div class="exp-meta">
+            <span>Software Development</span>
+            <span>1 month</span>
+          </div>
+          <p>
+            Contributed to software development projects in a fast-paced startup environment, applying 
+            programming skills to solve real-world technical challenges and strengthening understanding 
+            of the software development lifecycle and deployment processes.
+          </p>
+          <span class="tag-pill">Startup · Real-world projects</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-heading">Projects</h2>
+      <p class="section-subtitle">
+        Selected work spanning NLP, Computer Vision, and intelligent tooling.
+      </p>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title">Hybrid Sentiment Analysis System</div>
+            <div class="project-badge">NLP · Deep Learning</div>
+          </div>
+          <div class="project-body">
+            <p>
+              Engineered a high-performance sentiment analysis model by integrating RoBERTa and VADER, 
+              boosting accuracy for nuanced and complex text compared to single-model baselines.
+            </p>
+            <p>
+              Implemented advanced NLP preprocessing techniques that reduced prediction errors by around 15%.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">RoBERTa</span>
+              <span class="project-tag">VADER</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Sentiment Analysis</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title">Real-Time Lane Detection for ADAS</div>
+            <div class="project-badge">Computer Vision</div>
+          </div>
+          <div class="project-body">
+            <p>
+              Developed a computer vision-based lane detection system using Python and OpenCV for 
+              Advanced Driver-Assistance Systems.
+            </p>
+            <p>
+              Optimized algorithms for real-time processing, accurately detecting and tracking road lanes 
+              under diverse lighting conditions.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">OpenCV</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">ADAS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title">Emotion Detection using ResNet-18</div>
+            <div class="project-badge">Deep Learning</div>
+          </div>
+          <div class="project-body">
+            <p>
+              Trained a deep learning model with a ResNet-18 architecture in PyTorch for real-time facial 
+              emotion recognition.
+            </p>
+            <p>
+              Achieved ~85% classification accuracy on a benchmark dataset using data augmentation and 
+              transfer learning techniques.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">ResNet-18</span>
+              <span class="project-tag">PyTorch</span>
+              <span class="project-tag">Computer Vision</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title">Automated Excel-to-Analytics Tool</div>
+            <div class="project-badge">Tooling · Automation</div>
+          </div>
+          <div class="project-body">
+            <p>
+              Built a Python tool that converts raw Excel files into interactive, user-segregated 
+              visualizations for faster decision-making.
+            </p>
+            <p>
+              Engineered cloud-based storage to organize and archive data automatically, ensuring easy 
+              access and reducing risk of data loss.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Data Visualization</span>
+              <span class="project-tag">Automation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS & CERTIFICATIONS -->
+    <section id="publications">
+      <h2 class="section-heading">Publications & Certifications</h2>
+      <p class="section-subtitle">
+        Proof of continuous learning and contribution to the AI community.
+      </p>
+      <ul class="list-simple">
+        <li>
+          Survey paper on <strong>Generative Artificial Intelligence and Diffusion Models</strong>.
+        </li>
+        <li>
+          Certified course on <strong>Generative AI</strong> by IBM.
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-heading">Let’s Connect</h2>
+      <p class="section-subtitle">
+        Open to internships, projects, and collaboration in AI, ML, and software development.
+      </p>
+      <div class="contact-grid">
+        <div>
+          <p>
+            Whether it’s building intelligent systems, experimenting with deep learning models, or 
+            contributing to full-stack applications, I’m always excited to work on meaningful tech.
+          </p>
+          <p>
+            Feel free to reach out via email, connect on LinkedIn, or explore my work on GitHub.
+          </p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">
+              <a href="mailto:13vishwa05@gmail.com">13vishwa05@gmail.com</a><br/>
+              <a href="mailto:vishwa.2022a@vitstudent.ac.in">vishwa.2022a@vitstudent.ac.in</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">
+              <a href="tel:+919384584094">+91 93845 84094</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Github</div>
+            <div class="contact-value">
+              <a href="https://github.com/13vishwa05" target="_blank" rel="noreferrer">
+                github.com/13vishwa05
+              </a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">
+              <a href="https://www.linkedin.com/in/vishwa-p-2748082b5" target="_blank" rel="noreferrer">
+                linkedin.com/in/vishwa-p-2748082b5
+              </a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-label">Availability</div>
+            <div class="contact-value">
+              Open to AI/ML, software engineering internships, and full-time roles.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Vishwa. Built with HTML & CSS.</span>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
